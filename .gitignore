@@ -1,0 +1,6 @@
+models/
+kit/fonts/
+videos/*/build/
+videos/*/voice/*.wav
+videos/*/voice/tts.log
+__pycache__/
