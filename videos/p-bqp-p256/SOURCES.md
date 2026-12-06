@@ -1,8 +1,10 @@
-# Sources for "P = BQP and P-256" (Swiss cut v3)
+# Sources for "P = BQP and P-256" (Swiss cut v4)
 
 This video was generated with AI. It was prompted to cite accurate sources and to label speculation, but it can still contain errors, misattributions or hallucinations. Treat it as a study guide and check each source yourself.
 
 Every on-screen claim maps to one of these. Retrieved 5 Dec 2026.
+
+The NSA advisory (25) could not be opened directly when this was made. Its wording is taken from Bruce Schneier's quotation of it (26) and matching press coverage.
 
 1. Martin Shkreli, post on X relaying Godel Terminal headlines, 4 Dec 2026, 19:54:47 UTC. https://x.com/MartinShkreli/status/2128941103760220336
 2. Martin Shkreli, post on X: P-256 claim, 4 Dec 2026, 20:03:20 UTC. https://x.com/MartinShkreli/status/2128943255794630676
@@ -28,8 +30,10 @@ Every on-screen claim maps to one of these. Retrieved 5 Dec 2026.
 22. Dan Roberts (OpenAI), post on X, 4 Dec 2026, 23:33:32 UTC. https://x.com/danintheory/status/2128996152158904401
 23. Mark Chen (OpenAI), post on X, 5 Dec 2026, 01:57:35 UTC. https://x.com/markchen90/status/2129032404861907422
 24. Chrome Security Team, Keeping HTTPS connections safe in Chrome, Google blog, 3 Dec 2026. https://blog.google/security/keeping-https-connections-safe-in-chrome
-25. NSA, NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems, 2 Dec 2026. https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430
-26. Joint Statement from ONCD, NSA, and CISA on Recent Advances in Cryptographic and Cybersecurity Capabilities, 2 Dec 2026. https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453
+25. NSA, Immediate Actions to Push Toward Post-Quantum, Cybersecurity Advisory, Dec 2026 (wording as quoted by B. Schneier). https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+26. B. Schneier, NSA Urging Rapid Transition to Post-Quantum Cryptography, Schneier on Security, 3 Dec 2026. https://schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html
+27. NSA, NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems, 2 Dec 2026. https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430
+28. Joint Statement from ONCD, NSA, and CISA on Recent Advances in Cryptographic and Cybersecurity Capabilities, 2 Dec 2026. https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453
 
 ## Exact excerpts shown on screen
 
@@ -42,6 +46,8 @@ Every on-screen claim maps to one of these. Retrieved 5 Dec 2026.
 - Bruce Schneier, Wired, 15 Nov 2007: "not to use Dual_EC_DRBG under any circumstances"
 - Filippo Valsorda, 16 Oct 2026: "I reimplemented the algorithm in Go to verify the claim."
 - Anthropic, 16 Oct 2026: "this makes us more confident the curves were chosen without any backdoors"
+- NSA cybersecurity advisory, Dec 2026 (as quoted by B. Schneier): "elliptic curves other than P-384 or P-521"
+- B. Schneier, 3 Dec 2026, in an undated edit to his post: "I just heard from a reliable source that ECC P-256 was broken."
 - NSA, 2 Dec 2026: "presents a significant threat to cryptographic systems protecting sensitive information"
 - ONCD, NSA and CISA, 2 Dec 2026: "do not present an immediate and widespread threat to that cryptography"
 
@@ -52,3 +58,9 @@ Every on-screen claim maps to one of these. Retrieved 5 Dec 2026.
 - On the record from NIST: it advised against Dual EC in Sep 2013 and removed it in Apr 2014.
 - The video does not state that the NSA has confirmed the backdoor. The sources above report it from leaked documents.
 - P and Q in Dual EC are two points on the curve. They are unrelated to the P in P = BQP and to the P in P-256.
+
+## The P-256 report: what is reported and what is not
+
+- Reported: Bruce Schneier wrote that a source he calls reliable told him P-256 was broken. He added that cryptographers use the word "broken" differently, and that he does not know the details.
+- Inferred by Schneier: that the NSA advisory's list points to a break in elliptic curve systems. The list flags P-256 by exclusion and does not name it.
+- Not shown: no break of P-256 has been publicly demonstrated as of 5 Dec 2026. The video's verdict is "Reported, not shown".

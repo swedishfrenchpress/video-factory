@@ -35,6 +35,12 @@ S = {'shk1': ('X: @MartinShkreli, 4 DEC 2026 19:54 UTC', 'Martin Shkreli, post o
  'roberts': ('X: @danintheory, 4 DEC 2026 23:33 UTC', 'Dan Roberts (OpenAI), post on X, 4 Dec 2026, 23:33:32 UTC', 'x.com/danintheory/status/2128996152158904401'),
  'chen': ('X: @markchen90, 5 DEC 2026 01:57 UTC', 'Mark Chen (OpenAI), post on X, 5 Dec 2026, 01:57:35 UTC', 'x.com/markchen90/status/2129032404861907422'),
  'chrome': ('GOOGLE CHROME SECURITY BLOG, 3 DEC 2026', 'Chrome Security Team, Keeping HTTPS connections safe in Chrome, Google blog, 3 Dec 2026', 'blog.google/security/keeping-https-connections-safe-in-chrome'),
+ 'nsa3': ('NSA CYBERSECURITY ADVISORY, DEC 2026',
+          'NSA, Immediate Actions to Push Toward Post-Quantum, Cybersecurity Advisory, Dec 2026 (wording as quoted by B. Schneier)',
+          'media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF'),
+ 'schneier26': ('B. SCHNEIER, 3 DEC 2026',
+                'B. Schneier, NSA Urging Rapid Transition to Post-Quantum Cryptography, Schneier on Security, 3 Dec 2026',
+                'schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html'),
  'nsa1': ('NSA PRESS RELEASE, 2 DEC 2026',
           'NSA, NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems, 2 Dec 2026',
           'nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430'),
@@ -44,4 +50,4 @@ S = {'shk1': ('X: @MartinShkreli, 4 DEC 2026 19:54 UTC', 'Martin Shkreli, post o
 
 ORDER = ['shk1', 'shk2', 'shkbio', 'bv97', 'dewolf', 'shor', 'galactic', 'fips', 'anth', 'km15', 'filippo23', 'filippo26',
  'schneier07', 'nyt13', 'reuters13', 'rsadeny', 'bullrun', 'nist13', 'nist14', 'green13', 'nobreak', 'roberts', 'chen',
- 'chrome', 'nsa1', 'nsa2']
+ 'chrome', 'nsa3', 'schneier26', 'nsa1', 'nsa2']

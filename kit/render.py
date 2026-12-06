@@ -7,11 +7,13 @@ import sys, subprocess, time, os, shutil
 os.chdir(os.path.join(sys.argv[1], "build"))
 CHROME = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
 from playwright.sync_api import sync_playwright
-FPS = 30
+# Review mode: FPS=15 DSF=0.33334 CRF=24 PRESET=veryfast gives a 640x360 copy in about a minute. Frame numbers then count at FPS.
+FPS = int(os.environ.get("FPS", 30)); DSF = float(os.environ.get("DSF", 1))
+CRF = os.environ.get("CRF", "16"); PRESET = os.environ.get("PRESET", "medium")
 URL = "file://" + os.path.abspath("index.html")
 def open_page(p):
     b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb"])
-    pg = b.new_page(viewport={"width": 1920, "height": 1080})
+    pg = b.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=DSF)
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(URL); 
@@ -32,7 +34,7 @@ with sync_playwright() as p:
         tmp = out.replace(".mp4", ".part.mp4")
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
             "-vf", "scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", PRESET, "-crf", CRF, "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", tmp], stdin=subprocess.PIPE)
         last, img, t0, shots = None, None, time.time(), 0
         for f in range(f0, f1):

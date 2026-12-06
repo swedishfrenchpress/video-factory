@@ -12,9 +12,10 @@ PX, PYc = 1457, 318
 def p256_plot(at):
     return (svg(plot(-3, 3, PX, PYc, 105, 44, 2.4, at, X(7), 1800, 170, 466))
             + el("cap ink", X(7), 160, "y² = x³ − 3x + b", f"{at}+0.3") + el("micro", X(7), 440, "Sketch over the real numbers", f"{at}+0.5"))
-def verdict(bid, label, claim, status):
+def verdict(bid, label, claim, status, cue="unproven", note=None):
     b = el("meta", X(0), 176, label, f"b{bid}")
-    b += lines("h1", X(0), 236, [(claim, f"b{bid}-0.1"), (f'<span class="slate">{status}</span>', f"b{bid}:{'unproven' if 'npro' in status else 'not'}")])
+    b += lines("h1", X(0), 236, [(claim, f"b{bid}-0.1"), (f'<span class="slate">{status}</span>', f"b{bid}:{cue}")])
+    if note: b += el("lead slate", X(0), 600, note[0], note[1], w=Wc(9))
     return scene("dark", f"b{bid}-0.12", b, rail=False)
 scenes = []
 
@@ -128,13 +129,13 @@ scenes.append(scene("light", "bw-0.12", b))
 
 # ================================================================== 02 claim 2: the evidence, then the verdict
 b = lines("h2", X(2), 150, [("No practical break", "b19:no"), ("of P-256 has been", "b19:of"), ("publicly shown.", "b19:publicly")])
-b += row(540, "The 4 Dec claim", "No one has backed it up or demonstrated a break, as of 5 Dec 2026.", "b19:shown")
+b += row(540, "The 4 Dec claim", "No one has publicly demonstrated a break, as of 5 Dec 2026.", "b19:shown")
 b += rule(X(0), 624, RULE_FULL, "b19:shown")
 scenes.append(scene("light", "b19-0.12", b))
 
 x0, L, ty = X(2), X(9) - X(2), 262
 tx = lambda yr: x0 + (yr - 2000) / 27 * L
-b = el("meta", X(0), 176, "One real signal", "b23")
+b = el("meta", X(0), 176, "Signal 1", "b23")
 d = f'<line class="s-ink" pathLength="1" x1="{x0}" y1="{ty}" x2="{x0 + L}" y2="{ty}" data-at="b23" data-fx="draw" data-dur="1.6"/>'
 for yr, t in ((2000, "b23+0.1"), (2013, "b23+0.5"), (2026, "b23+0.9")):
     d += f'<circle class="f-ink" cx="{tx(yr):.1f}" cy="{ty}" r="5" data-at="{t}" data-fx="pop"/>'
@@ -151,7 +152,29 @@ b += row(744, "Context", "The post refers to emerging attacks but does not descr
 b += row(828, "Published", "Chrome Security Team, Google blog, 3 Dec 2026", "b23:citing+0.3", cls="body slate")
 b += rule(X(0), 912, RULE_FULL, "b23:citing+0.3")
 scenes.append(scene("light", "b23-0.12", b))
-scenes.append(verdict("v2", "Claim 2", "P-256 is broken", "Not shown"))
+# ---- claim 2: the NSA advisory list
+b = el("meta", X(0), 176, "Signal 2", "bn1")
+b += row(160, "", "NSA cybersecurity advisory", "bn1:nsa", cls="lead", vy=14)
+b += el("cap", X(2), 232, "Immediate Actions to Push Toward Post-Quantum, December 2026", "bn1:advisory")
+b += row(292, "Addressed to", "National security systems.", "bn1:national")
+b += row(376, "Step 1", "Inventory cryptography, checking for algorithms not approved in the NSA’s CNSA suites.", "bn1:check")
+b += row(512, "Listed example", Q("elliptic curves other than P-384 or P-521"), "bn1:elliptic", cls="quote", vy=20)
+b += row(644, "What that covers", DOT + "P-256, by exclusion. The list does not name it.", "bn1:covers")
+b += row(728, "Wording", "As quoted by Bruce Schneier and in press coverage of the advisory.", "bn1:covers+0.5", cls="body slate")
+scenes.append(scene("light", "bn1-0.12", b))
+
+# ---- claim 2: Schneier's reading and his report
+b = row(160, "Author", "Bruce Schneier", "bn2:bruce", cls="lead", vy=14)
+b += el("cap", X(2), 232, "Cryptographer. Blog post on Schneier on Security.", "bn2:bruce+0.3")
+b += row(292, "Posted", "3 Dec 2026, the day before the X posts.", "bn2:december")
+b += row(376, "His reading", "The NSA list points to a break in elliptic curve systems.", "bn2:list")
+b += row(460, "Added in an edit", Q("I just heard from a reliable source that ECC P-256 was broken."), "bn2:edit", cls="quote", vy=20)
+b += row(724, "His caveats", "Cryptographers use the word “broken” differently. He does not know the details.", "bn2:cryptographers")
+b += row(640, "Status", DOT + "One expert relaying an unnamed source. The edit is undated.", "bn2:reliable")
+b += row(808, "Link", "schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html", "bn2:word", cls="body slate")
+scenes.append(scene("light", "bn2-0.12", b))
+scenes.append(verdict("v2", "Claim 2", "P-256 is broken", "Reported, not shown", cue="reported",
+                      note=("Reported by one cryptographer, relaying an unnamed source. No public demonstration.", "bv2:shown")))
 
 # ================================================================== 03 older suspicion: the seeds
 b = lines("h2", X(2), 150, [("The seeds", "b11:older")])
@@ -256,10 +279,10 @@ scenes.append(scene("light", "b32-0.12", b))
 
 # ================================================================== 05 bottom line
 b = el("meta", X(0), 176, "Bottom line", "b34")
-for i, (t, s, a1, a2) in enumerate((("P = BQP", "Unproven", "b34:p", "b34:unproven"), ("A P-256 break", "Not shown", "b34:break", "b34:shown"),
+for i, (t, s, a1, a2) in enumerate((("P = BQP", "Unproven", "b34:p", "b34:unproven"), ("A P-256 break", "Reported, not shown", "b34:break", "b34:reported"),
                                     ("A P-256 backdoor", "Unproven", "b34:backdoor", "b34:unproven#2"))):
     y = 236 + i * 150
-    b += rule(X(0), y, RULE_FULL, a1) + lines("h2", X(0), y + 20, [(t, a1)]) + lines("h2", X(7), y + 20, [(f'<span class="slate">{s}</span>', a2)])
+    b += rule(X(0), y, RULE_FULL, a1) + lines("h3", X(0), y + 34, [(t, a1)]) + lines("h3", X(6), y + 34, [(f'<span class="slate">{s}</span>', a2)])
 b += rule(X(0), 686, RULE_FULL, "b35")
 b += el("lead", X(0), 720, "That is where the evidence stands today.", "b35:that")
 b += el("lead slate", X(0), 786, "The sources follow.", "b35:sources")
@@ -284,7 +307,9 @@ FOOT = [("bh2", "X, @MartinShkreli, 4 Dec 2026, 19:54 and 20:03 UTC"),
         ("b10-0.12", "X, @MartinShkreli, 4 Dec 2026, 20:03 UTC"),
         ("bw-0.12", "NIST FIPS 186-2, 27 Jan 2000" + SEP + "Chrome Security Team, Google blog, 3 Dec 2026"),
         ("b19-0.12", "OfficeChai and Nacionale reporting, 4 to 5 Dec 2026"),
-        ("b23-0.12", "Chrome Security Team, Google blog, 3 Dec 2026"), ("bv2-0.12", ""),
+        ("b23-0.12", "Chrome Security Team, Google blog, 3 Dec 2026"),
+        ("bn1-0.12", "NSA cybersecurity advisory, Dec 2026, as quoted by B. Schneier, 3 Dec 2026"),
+        ("bn2-0.12", "B. Schneier, Schneier on Security, 3 Dec 2026"), ("bv2-0.12", ""),
         ("b11", "NIST FIPS 186-2, 27 Jan 2000" + SEP + AN), ("b12", AN),
         ("b13", AN + SEP + "F. Valsorda, seeds bounty, 2023"), ("b14", "Koblitz and Menezes, IACR ePrint 2015/1018"),
         ("b15-0.12", "M. Green, The Many Flaws of Dual_EC_DRBG, 2013"), ("b16", "B. Schneier, Wired, 15 Nov 2007"),
