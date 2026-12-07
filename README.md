@@ -1,42 +1,40 @@
-# Explainer video factory
+# Video factory
 
-A kit, a playbook and a template for making sourced explainer videos with Claude, plus the videos made with it so far. Each new video starts from what the last one taught.
+A kit, a rule set, and a template for making minimal, typography-led videos (essays, product stories, briefings, and explainers) with an AI agent, plus an optional Sourced / Fact-Check preset.
 
-Each video is a web page that is filmed with headless Chrome. The narration is synthetic, and every reveal on screen is cued to a spoken word. Every factual claim maps to a listed source.
+Each video is a deterministic web page filmed with headless Chrome. Narration is synthetic, and every visual reveal cues directly to a spoken word. Every new video starts from a pure black-and-white minimal default, with a short 1-step discovery at kickoff so the director chooses any extra design elements (illustrations, generated fine-ink art, video clips, embeds, an accent color, or fact-check citations).
 
-**These videos are generated with AI**, directed by a person in conversation with Claude (Anthropic). They are prompted to cite accurate sources and to label speculation, and they can still contain errors. Treat each one as a study guide and check the sources yourself.
+## Reference example
 
-## Videos
-
-| Video | Length | Folder |
-| --- | --- | --- |
-| P = BQP and P-256 | 5:12 (v4, review copy) | [`videos/p-bqp-p256`](videos/p-bqp-p256) |
+| Video | Length | Preset | Folder |
+| --- | --- | --- | --- |
+| P = BQP and P-256 | 5:12 (v4 source + preview) | Sourced / Fact-Check + red accent | [`examples/p-bqp-p256`](examples/p-bqp-p256) |
 
 ## How a video is built
 
 ```
-videos/<name>/script.py      the narration, one entry per beat
+videos/<name>/script.py          the narration, one entry per beat
         |
-kit/tts.py                   speaks each beat (Kokoro), estimates when each word starts
+kit/tts.py                       speaks each beat (Kokoro), estimates when each word starts
         |
 videos/<name>/voice/timing.json
         |
-videos/<name>/build.py       lays out the scenes on a 12-column grid, using kit/page.py
+videos/<name>/build.py           lays out the scenes on a 12-column grid, using kit/page.py
         |
-videos/<name>/build/index.html   the whole video as one page with seek(t)  (kit/engine.js, kit/style.css)
+videos/<name>/build/index.html   the whole video as one page with seek(t) (kit/engine.js, kit/style.css)
         |
-kit/render.py                Chrome screenshots the page 30 times a second, piped to ffmpeg
+kit/render.py                    Chrome screenshots the page 30 times a second, piped to ffmpeg
         |
-kit/audio.py                 voice plus a quiet synthesized pad, normalized to -14 LUFS
+kit/audio.py                     voice plus a quiet synthesized pad, normalized to -14 LUFS
         |
 videos/<name>/<name>.mp4
 ```
 
-Three ideas do most of the work.
+Three core ideas carry the pipeline:
 
-- **The picture follows the voice.** An element's cue looks like `b17:nist`: appear when the word *nist* is spoken in beat 17. Re-recording the narration moves the visuals with it.
+- **The picture follows the voice.** An element's cue looks like `ba:detail`: appear when the word *detail* is spoken in beat `a`. Re-recording the narration moves the visuals with it.
 - **The page is deterministic.** `seek(t)` sets every element for time `t` and returns a signature. The renderer only takes a new screenshot when the signature changes, so held frames cost nothing.
-- **Sources are data.** Each video has a `sources.py` registry. The footer names the source for what is being said, and the end credits list them all.
+- **Minimal by default, opt-in by discovery.** Pure black, white, and grays with Inter typography and generous whitespace out of the box; illustrations, video clips, embeds, color, and fact-check scaffolding are opted in per video.
 
 ## Start a new video
 
@@ -46,30 +44,32 @@ scripts/fetch_fonts.sh                     # Inter, about 2 MB, into kit/fonts/
 scripts/fetch_voice_model.sh               # Kokoro model and voices, about 340 MB, into models/
 
 scripts/new_video.sh my-video              # copies videos/_template, including brief.md
-# answer brief.md, then fill in sources.py, script.py and build.py
+# run 1-step soft discovery (brief.md), then fill in script.py and build.py
 
 python3 kit/tts.py videos/my-video         # record the narration, a few minutes
 scripts/preview.sh videos/my-video         # contact sheet, one still per scene: build/contact-sheet.jpg
 scripts/review.sh videos/my-video          # 640x360 review copy with sound, about a minute
-scripts/make_video.sh videos/my-video      # the final 1080p render, after approval
-python3 kit/sources_md.py videos/my-video "Title" "1 Jan 2027"
+scripts/make_video.sh videos/my-video      # final 1080p render, after approval
 ```
 
 You need Python 3, Google Chrome or Chromium, and ffmpeg. If Chrome is not on your path, set `CHROME=/path/to/chrome`.
 
-Working with Claude: attach this repo to a session and say what the next video is about. [`CLAUDE.md`](CLAUDE.md) gives Claude the rules, the checkpoints and the commands.
+Working with an AI agent: open this repo in your agent session and describe what the next video is about. [`AGENTS.md`](AGENTS.md), [`.agents/rules/default-style-and-discovery.md`](.agents/rules/default-style-and-discovery.md), and [`CLAUDE.md`](CLAUDE.md) give any agent the default style, soft discovery kickoff, checkpoints, and commands.
 
 ## What is in here
 
 ```
-CLAUDE.md   rules and commands for Claude sessions; read first
-kit/        page helpers, scene patterns, timeline engine, styles, renderer, voice, audio, SOURCES.md writer
-videos/     one folder per video, plus _template (brief, script, sources, scenes) to copy
-docs/       workflow, playbook, sourcing, voice, design system, lessons
-scripts/    new video, contact sheet, review copy, final render, font and model downloads
+AGENTS.md         agent-agnostic rules, checkpoints, and commands
+CLAUDE.md         pointer to AGENTS.md plus Claude session notes
+.agents/rules/    always-on default style and 1-step soft discovery rule
+kit/              page helpers, scene patterns, timeline engine, styles, renderer, voice, audio
+videos/           one folder per video, plus _template (brief, script, build, optional sources)
+examples/         worked reference examples (p-bqp-p256)
+docs/             workflow, design system, playbook, voice, sourcing preset, lessons
+scripts/          new video, contact sheet, review copy, final render, font and model downloads
 ```
 
-Start with [`docs/workflow.md`](docs/workflow.md): eight stages, each ending at a checkpoint, from brief to push. [`docs/lessons.md`](docs/lessons.md) lists what went wrong on the first video.
+Start with [`docs/workflow.md`](docs/workflow.md) for the stages and approval gates, and [`docs/design-system.md`](docs/design-system.md) for the monochrome default and house illustration style.
 
 ## Third-party pieces
 

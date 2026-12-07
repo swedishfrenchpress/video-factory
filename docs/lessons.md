@@ -1,15 +1,15 @@
 # Lessons
 
-What went wrong or got redirected while making the first video, so the next one starts ahead.
+What went wrong or got redirected while making the first video (`examples/p-bqp-p256`), so every next video starts ahead.
 
 ## Direction and look
 
-- **Generic explainer style was rejected.** The first cut looked like a Vox explainer. A Mondo 2000 and David Carson direction was tried next and judged too chaotic. A plain International Typographic Style, minimal and Apple-like, was kept. Start there unless the brief says otherwise.
-- **Lines read as AI slop.** Hairlines, dividers and rails were all removed. Spacing and the column-2 axis carry the structure.
+- **Generic explainer style was rejected.** The first cut looked like a Vox explainer. A Mondo 2000 and David Carson direction was tried next and judged too chaotic. A plain International Typographic Style, minimal and Apple-like, was kept. That became the pure black-and-white default here.
+- **Lines read as AI slop.** Hairlines, dividers, boxes, gradients, and rails were all removed. Spacing and the column-2 axis carry the structure.
 - **"Thumbnails" meant scene previews.** Low-res stills of the scenes, used to ask questions before building. The contact sheet does this now.
-- **Claim by claim beats a scorecard.** One claim at a time, each ending on a dark verdict card, was easier to follow than a running tally.
+- **Claim by claim beats a scorecard.** For fact-check explainers, one claim at a time, each ending on a dark verdict card, was easier to follow than a running tally.
 
-## Content
+## Content (Sourced / Fact-Check preset)
 
 - **No recommendations.** An ending that told viewers to move to post-quantum cryptography was cut; the video reports what the NSA advised and stops.
 - **Stay on the subject.** A Bitcoin section was removed as only related.
@@ -21,7 +21,7 @@ What went wrong or got redirected while making the first video, so the next one 
 - **Stills taken during fades look blank.** Scenes start 0.12 seconds before their beat and fade out in 0.22 seconds; the contact sheet samples 0.3 seconds before each scene ends.
 - **A row cued near the end of a beat barely shows.** Cue rows to early words. The contact sheet shows the problem as a missing row.
 - **Tabular figures widen hyphens in Inter.** `tn()` applies them to digit runs only.
-- **An SVG transform on an animated circle moved it sideways.** Do not combine `transform` with animated `cx`, `cy` or `r`.
+- **An SVG transform on an animated circle moved it sideways.** Do not combine `transform` with animated `cx`, `cy`, or `r`.
 - **Hanging quote marks crossed the left column.** Quotes are set flush.
 - **Long citations were cut off in the credits.** Check the last sheets in the finished file.
 - **Loudness drops after AAC.** The mux adds 0.9 dB through a limiter.

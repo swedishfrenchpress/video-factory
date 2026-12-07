@@ -3,4 +3,7 @@ kit/fonts/
 videos/*/build/
 videos/*/voice/*.wav
 videos/*/voice/tts.log
+examples/*/build/
+examples/*/voice/*.wav
+examples/*/voice/tts.log
 __pycache__/

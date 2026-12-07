@@ -1,4 +1,4 @@
-"""P = BQP and P-256: scene definitions. Run: python3 videos/p-bqp-p256/build.py"""
+"""P = BQP and P-256: scene definitions. Run: python3 examples/p-bqp-p256/build.py"""
 import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..")); sys.path.insert(0, HERE)
@@ -6,7 +6,31 @@ from kit.page import *
 from sources import S as SRC, ORDER
 
 T = load_timing(os.path.join(HERE, "voice", "timing.json"))
-CR, END = end_times(T)
+CR, END = end_times(T, sheets=3)
+
+def curve(a, b, cx, cy, sx, sy, xmax, n=140):
+    """SVG path for y^2 = x^3 + ax + b over the reals (single-component curves), one continuous stroke."""
+    f = lambda x: x ** 3 + a * x + b
+    lo, hi = -6.0, xmax
+    xs = [lo + i * (hi - lo) / 4000 for i in range(4001)]
+    r = next(x for x in xs if f(x) >= 0)
+    lo2, hi2 = r - (hi - lo) / 4000, r
+    for _ in range(60):
+        m = (lo2 + hi2) / 2
+        if f(m) >= 0: hi2 = m
+        else: lo2 = m
+    r = hi2
+    pts = []
+    for i in range(n + 1):
+        u = (i / n) ** 2
+        x = r + (xmax - r) * u
+        pts.append((x, math.sqrt(max(0, f(x)))))
+    top = [(cx + x * sx, cy - y * sy) for x, y in reversed(pts)]
+    bot = [(cx + x * sx, cy + y * sy) for x, y in pts[1:]]
+    return "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in top + bot)
+
+def plot(a, b, cx, cy, sx, sy, xmax, at, x0, x1, y0, y1, cls="s-ink", out=None):
+    return f'<path class="{cls}" pathLength="1" d="{curve(a, b, cx, cy, sx, sy, xmax)}"{attrs(at, out, "draw", 1.8)}/>'
 
 PX, PYc = 1457, 318
 def p256_plot(at):
@@ -16,7 +40,9 @@ def verdict(bid, label, claim, status, cue="unproven", note=None):
     b = el("meta", X(0), 176, label, f"b{bid}")
     b += lines("h1", X(0), 236, [(claim, f"b{bid}-0.1"), (f'<span class="slate">{status}</span>', f"b{bid}:{cue}")])
     if note: b += el("lead slate", X(0), 600, note[0], note[1], w=Wc(9))
-    return scene("dark", f"b{bid}-0.12", b, rail=False)
+    return scene("dark", f"b{bid}-0.12", b)
+def rule(*args, **kwargs): return ""
+def vrule(*args, **kwargs): return ""
 scenes = []
 
 # ================================================================== 00 disclaimer
@@ -30,7 +56,7 @@ scenes.append(scene("light", "0", b))
 
 # ================================================================== opening: the question, then the three threads
 b = lines("h1", X(0), 236, [("Did someone just", "b1-0.15"), ("break the internet’s", "b1:break"), ("encryption?", "b1:encryption")])
-scenes.append(scene("dark", "b1-0.12", b, rail=False))
+scenes.append(scene("dark", "b1-0.12", b))
 
 b = el("meta", X(0), 176, "4 Dec 2026", "bh2")
 b += el("lead", X(2), 164, "This week, crypto Twitter caught fire over two claims.", "bh2:crypto", w=Wc(9))
@@ -41,7 +67,7 @@ for i, (k, t, at, cls) in enumerate((("Claim 1", "P = BQP", "bh2:p", ""), ("Clai
     b += lines("h2", X(2), y + 26, [(f'<span class="{cls}">{t}</span>', at)])
 b += rule(X(0), 800, RULE_FULL, "bh3:older")
 b += el("lead slate", X(2), 836, "One at a time.", "bh3:let's")
-scenes.append(scene("dark", "bh2-0.12", b, rail=False))
+scenes.append(scene("dark", "bh2-0.12", b))
 
 # ================================================================== 01 claim 1: who said it
 b = row(160, "Author", "@MartinShkreli", "b8:martin", cls="lead", vy=14)
@@ -57,7 +83,7 @@ scenes.append(scene("light", "b8-0.12", b))
 
 # ================================================================== 01 claim 1: what it would mean
 b = lines("h1", X(0), 236, [("So what would", "bm-0.15"), ("P = BQP mean?", "bm:p")])
-scenes.append(scene("dark", "bm-0.12", b, rail=False))
+scenes.append(scene("dark", "bm-0.12", b))
 
 CXD, BY, BR, PY, PR = 1380, 540, 340, 670, 160
 o = "b6-0.08"
@@ -259,7 +285,7 @@ scenes.append(verdict("v3", "Older suspicion", "A P-256 backdoor", "Unproven"))
 
 # ================================================================== 04 what the NSA said
 b = lines("h1", X(0), 236, [("So what did the NSA", "b31-0.15"), ("actually say?", "b31:actually")])
-scenes.append(scene("dark", "b31-0.12", b, rail=False))
+scenes.append(scene("dark", "b31-0.12", b))
 
 b = el("meta", X(0), 176, "Date", "b32")
 b += lines("h2", X(2), 150, [("2 Dec 2026", "b32:december")])
@@ -286,7 +312,7 @@ for i, (t, s, a1, a2) in enumerate((("P = BQP", "Unproven", "b34:p", "b34:unprov
 b += rule(X(0), 686, RULE_FULL, "b35")
 b += el("lead", X(0), 720, "That is where the evidence stands today.", "b35:that")
 b += el("lead slate", X(0), 786, "The sources follow.", "b35:sources")
-scenes.append(scene("dark", "b34-0.12", b, rail=False))
+scenes.append(scene("dark", "b34-0.12", b))
 
 scenes += source_sheets(SRC, ORDER)
 
@@ -319,4 +345,4 @@ FOOT = [("bh2", "X, @MartinShkreli, 4 Dec 2026, 19:54 and 20:03 UTC"),
         ("b20-0.12", AN + SEP + "F. Valsorda, 16 Oct 2026"), ("b21", AN), ("bv3-0.12", ""),
         ("b32", "NSA press release, 2 Dec 2026"), ("b33", "Joint statement from ONCD, NSA and CISA, 2 Dec 2026"),
         ("b34-0.12", ""), ("cr", "")]
-write_page(os.path.join(HERE, "build"), T, scenes, chrome(HEAD, FOOT), CR, END)
+write_page(os.path.join(HERE, "build"), T, scenes, chrome(HEAD, FOOT, right_label="AI-generated study guide"), CR, END, accent="#D9381E")

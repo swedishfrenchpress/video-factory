@@ -1,4 +1,6 @@
-# Sourcing
+# Sourcing (optional Fact-Check preset)
+
+Use these rules when the director opts into the **Sourced / Fact-Check preset** during discovery (or whenever a video makes factual claims that need on-screen citations). See `examples/p-bqp-p256` for a complete worked example.
 
 ## What counts
 
@@ -9,7 +11,7 @@
 
 ## Recording a source
 
-`sources.py` holds `key: (short label, full citation, URL without https://)`. `ORDER` is the credits order. The footer of each scene names the sources behind what is being said at that moment.
+`sources.py` holds `key: (short label, full citation, URL without https://)`. `ORDER` is the credits order. The footer of each scene names the sources behind what is being said at that moment, and `chrome(HEAD, FOOT, right_label="AI-generated study guide")` enables the study-guide header label.
 
 For posts on X, take the time from the post ID: milliseconds since 1970 = `(id >> 22) + 1288834974657`. Give times in UTC.
 
@@ -28,6 +30,7 @@ For posts on X, take the time from the post ID: milliseconds since 1970 = `(id >
 - A source's opinion on a different question.
 - Recommendations, including ones implied by the order of scenes.
 - Anything only loosely related to the subject (the Bitcoin section was cut from the first video for this reason).
+- Photos or likenesses of real people, logos, and copyrighted characters.
 
 ## After the video
 

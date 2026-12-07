@@ -28,8 +28,8 @@ function bez(x){
 const clamp = v => Math.min(1, Math.max(0, v));
 const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
 const mix = (a,b,k) => "rgb(" + hex(a).map((v,i) => Math.round(v + (hex(b)[i]-v)*k)).join(",") + ")";
-const TH = { light:{bg:"#F5F5F7",ink:"#1D1D1F",slate:"#6E6E73",hair:"#D2D2D7"}, dark:{bg:"#111111",ink:"#F5F5F7",slate:"#8E8E93",hair:"#2C2C2E"} };
-const DUR = { up:.85, fade:.5, mask:1.0, rule:1.1, rulev:1.1, draw:1.4, pop:.7 };
+const TH = { light:{bg:"#F5F5F7",ink:"#1D1D1F",slate:"#6E6E73"}, dark:{bg:"#111111",ink:"#F5F5F7",slate:"#8E8E93"} };
+const DUR = { up:.85, fade:.5, mask:1.0, draw:1.4, pop:.7 };
 const stage = document.getElementById("stage");
 const scenes = [...document.querySelectorAll(".scene")].map((el,i) => ({el, i, in:cue(el.dataset.in), theme:el.classList.contains("dark") ? "dark" : "light"}));
 scenes.sort((a,b) => a.in - b.in); scenes.forEach((s,i) => { s.i = i; s.out = i+1 < scenes.length ? scenes[i+1].in : END; });
@@ -49,7 +49,7 @@ function seek(t){
     const p = (t - (scenes[i].in - 0.22)) / 0.38;
     if(p > 0){ from = scenes[i-1].theme; to = scenes[i].theme; k = clamp(p); k = k*k*(3-2*k); }
   }
-  for(const key of ["bg","ink","slate","hair"]){
+  for(const key of ["bg","ink","slate"]){
     const v = mix(TH[from][key], TH[to][key], k);
     stage.style.setProperty(key === "bg" ? "--bg" : "--g" + key, v); sig.push(v);
   }
@@ -68,8 +68,6 @@ function seek(t){
       if(it.fx === "up"){ op = bez(Math.min(1, p*1.5)); tf = `translateY(${((1-e)*10).toFixed(2)}px)`; }
       else if(it.fx === "fade") op = bez(Math.min(1, p));
       else if(it.fx === "mask") tf = `translateY(${((1-e)*108).toFixed(2)}%)`;
-      else if(it.fx === "rule") tf = `scaleX(${e.toFixed(4)})`;
-      else if(it.fx === "rulev") tf = `scaleY(${e.toFixed(4)})`;
       else if(it.fx === "draw"){ st.strokeDashoffset = (1-e).toFixed(4); sig.push((1-e).toFixed(4)); }
       else if(it.fx === "pop"){ op = bez(Math.min(1, p*1.5)); tf = `scale(${(0.5 + 0.5*e).toFixed(3)})`; }
     }

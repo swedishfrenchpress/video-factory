@@ -1,10 +1,8 @@
 # P = BQP and P-256
 
-An explainer about the December 2026 claims that P = BQP and that the NIST P-256 curve is broken, plus the older suspicion that P-256 carries an NSA backdoor.
+An explainer about the December 2026 claims that P = BQP and that the NIST P-256 curve is broken, plus the older suspicion that P-256 carries an NSA backdoor. This is the worked reference example for the optional Sourced / Fact-Check preset (with a single red accent `#D9381E`).
 
-- Current cut, v4 (5:12): [`p-bqp-p256-v4-review-lowres.mp4`](p-bqp-p256-v4-review-lowres.mp4), a 640x360, 15 fps review copy. The full-size render is not done yet, and more changes may follow.
-- Previous cut, v3 (4:34): [`p-bqp-p256.mp4`](p-bqp-p256.mp4) (1920x1080, 30 fps). It does not include the NSA advisory list or the Schneier report.
-- The script, scenes, sources and timings in this folder are v4.
+- The script, scenes, sources, and timings in this folder are v4 (5:12). Rendered `.mp4` files are omitted from git to keep the repo light; rebuild locally with the commands below.
 - Sources: [`SOURCES.md`](SOURCES.md), with a one-sentence explanation of each in [`sources-explained.md`](sources-explained.md)
 
 ![One still per scene](preview.jpg)
@@ -55,6 +53,6 @@ The video was generated with AI. It was prompted to cite accurate sources and to
 From the repo root, after the setup in the main README:
 
 ```sh
-python3 kit/tts.py videos/p-bqp-p256
-scripts/make_video.sh videos/p-bqp-p256
+python3 kit/tts.py examples/p-bqp-p256
+scripts/make_video.sh examples/p-bqp-p256
 ```
