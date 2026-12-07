@@ -56,12 +56,36 @@ You need Python 3, Google Chrome or Chromium, and ffmpeg. If Chrome is not on yo
 
 Working with an AI agent: open this repo in your agent session and describe what the next video is about. [`AGENTS.md`](AGENTS.md), [`.agents/rules/default-style-and-discovery.md`](.agents/rules/default-style-and-discovery.md), and [`CLAUDE.md`](CLAUDE.md) give any agent the default style, soft discovery kickoff, checkpoints, and commands.
 
+## Share or install as an agent skill
+
+This repo ships a cross-agent skill at [`skills/video-factory/SKILL.md`](skills/video-factory/SKILL.md).
+
+Install with the Skills CLI (Claude Code, Codex, Cursor, Antigravity, and compatible agents):
+
+```sh
+npx skills add swedishfrenchpress/video-factory
+```
+
+Update to the latest version whenever this repo changes:
+
+```sh
+npx skills update
+```
+
+Or install and update directly with Git:
+
+```sh
+git clone https://github.com/swedishfrenchpress/video-factory.git ~/.agents/skills/video-factory
+git -C ~/.agents/skills/video-factory pull --ff-only
+```
+
 ## What is in here
 
 ```
 AGENTS.md         agent-agnostic rules, checkpoints, and commands
 CLAUDE.md         pointer to AGENTS.md plus Claude session notes
 .agents/rules/    always-on default style and 1-step soft discovery rule
+skills/           shareable Agent Skill package (skills/video-factory/SKILL.md)
 kit/              page helpers, scene patterns, timeline engine, styles, renderer, voice, audio
 videos/           one folder per video, plus _template (brief, script, build, optional sources)
 examples/         worked reference examples (p-bqp-p256)
