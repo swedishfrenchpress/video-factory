@@ -1,6 +1,6 @@
-# Explainers
+# Explainer video factory
 
-A small library for making sourced explainer videos, and the videos made with it.
+A kit, a playbook and a template for making sourced explainer videos with Claude, plus the videos made with it so far. Each new video starts from what the last one taught.
 
 Each video is a web page that is filmed with headless Chrome. The narration is synthetic, and every reveal on screen is cued to a spoken word. Every factual claim maps to a listed source.
 
@@ -10,7 +10,7 @@ Each video is a web page that is filmed with headless Chrome. The narration is s
 
 | Video | Length | Folder |
 | --- | --- | --- |
-| P = BQP and P-256 | 4:34 | [`videos/p-bqp-p256`](videos/p-bqp-p256) |
+| P = BQP and P-256 | 5:12 (v4, review copy) | [`videos/p-bqp-p256`](videos/p-bqp-p256) |
 
 ## How a video is built
 
@@ -42,30 +42,34 @@ Three ideas do most of the work.
 
 ```sh
 pip install -r requirements.txt
-scripts/fetch_fonts.sh                 # Inter, about 2 MB, into kit/fonts/
-scripts/fetch_voice_model.sh           # Kokoro model and voices, about 340 MB, into models/
+scripts/fetch_fonts.sh                     # Inter, about 2 MB, into kit/fonts/
+scripts/fetch_voice_model.sh               # Kokoro model and voices, about 340 MB, into models/
 
-cp -r videos/_template videos/my-video
-# edit videos/my-video/script.py, sources.py and build.py
+scripts/new_video.sh my-video              # copies videos/_template, including brief.md
+# answer brief.md, then fill in sources.py, script.py and build.py
 
-python3 kit/tts.py videos/my-video                 # record the narration
-python3 videos/my-video/build.py                   # build the page
-python3 kit/render.py videos/my-video shots 5 12   # look at stills before rendering, in build/dbg/
-scripts/make_video.sh videos/my-video              # film it and add audio
+python3 kit/tts.py videos/my-video         # record the narration, a few minutes
+scripts/preview.sh videos/my-video         # contact sheet, one still per scene: build/contact-sheet.jpg
+scripts/review.sh videos/my-video          # 640x360 review copy with sound, about a minute
+scripts/make_video.sh videos/my-video      # the final 1080p render, after approval
+python3 kit/sources_md.py videos/my-video "Title" "1 Jan 2027"
 ```
 
 You need Python 3, Google Chrome or Chromium, and ffmpeg. If Chrome is not on your path, set `CHROME=/path/to/chrome`.
 
+Working with Claude: attach this repo to a session and say what the next video is about. [`CLAUDE.md`](CLAUDE.md) gives Claude the rules, the checkpoints and the commands.
+
 ## What is in here
 
 ```
-kit/        the reusable parts: page helpers, timeline engine, styles, renderer, voice, audio
-videos/     one folder per video, plus _template to copy
-docs/       the playbook (how we work) and the design system
-scripts/    font and voice-model downloads, one-command render
+CLAUDE.md   rules and commands for Claude sessions; read first
+kit/        page helpers, scene patterns, timeline engine, styles, renderer, voice, audio, SOURCES.md writer
+videos/     one folder per video, plus _template (brief, script, sources, scenes) to copy
+docs/       workflow, playbook, sourcing, voice, design system, lessons
+scripts/    new video, contact sheet, review copy, final render, font and model downloads
 ```
 
-Read [`docs/playbook.md`](docs/playbook.md) before starting a video. It holds the process and the rules that came out of making the first one. [`docs/design-system.md`](docs/design-system.md) describes the look.
+Start with [`docs/workflow.md`](docs/workflow.md): eight stages, each ending at a checkpoint, from brief to push. [`docs/lessons.md`](docs/lessons.md) lists what went wrong on the first video.
 
 ## Third-party pieces
 

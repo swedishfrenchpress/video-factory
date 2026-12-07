@@ -59,3 +59,22 @@ Thin 1.5 px strokes, small solid dots, labels placed directly on the thing they 
 | `pop` | a dot scales from half size | 0.7 s |
 
 All use `cubic-bezier(0.16, 1, 0.3, 1)`. Exits are a 0.22 second fade. Nothing flies in, bounces or spins. A reveal starts 0.1 seconds before its word.
+
+## Scene patterns
+
+`kit/scenes.py` holds the patterns that recur. The template uses each of them; `videos/p-bqp-p256/build.py` shows them in context alongside one-off scenes.
+
+| Pattern | Use |
+| --- | --- |
+| `disclaimer()` | the opening card, cued to beat 0 |
+| `question(bid, parts)` | a dark card with one large question |
+| `verdict(bid, label, claim, status, cue, note)` | a dark card closing one claim |
+| `pair(bid, label, left, right)` | two statements side by side |
+| `timeline(y, start, end, points)` | a dated line with dots, placed inside a scene |
+| `bottom_line(bid, rows, close)` | the closing summary |
+| `row(y, key, value, cue)` (in `kit/page.py`) | the labelled record row most scenes are built from |
+| `source_sheets(SRC, ORDER, sheets)` (in `kit/page.py`) | the end credits |
+
+## What was tried and rejected
+
+A Vox-style explainer look, and a Mondo 2000 and David Carson collage. Both are described in `lessons.md`.

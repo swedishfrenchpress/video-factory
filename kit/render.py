@@ -1,6 +1,7 @@
 """Films a video's build/index.html with headless Chrome.
 
-Usage: render.py <video_dir> shots <t> [<t> ...]          stills at those times (seconds), into build/dbg/
+Usage: render.py <video_dir> sheet                          contact sheet: one still per scene, fully built, in build/contact-sheet.jpg
+       render.py <video_dir> shots <t> [<t> ...]          stills at those times (seconds), into build/dbg/
        render.py <video_dir> seg <first_frame> <end_frame> <out.mp4>   one encoded segment, in build/
 """
 import sys, subprocess, time, os, shutil
@@ -24,7 +25,19 @@ def open_page(p):
 mode = sys.argv[2]
 with sync_playwright() as p:
     b, pg = open_page(p)
-    if mode == "shots":
+    if mode == "sheet":
+        from PIL import Image, ImageDraw
+        times = pg.evaluate("scenes.map(s => [s.in, s.out])")
+        W, H, cols = 640, 360, 4
+        rows_ = -(-len(times) // cols); sheet = Image.new("RGB", (cols * W, rows_ * (H + 28)), "white"); dr = ImageDraw.Draw(sheet)
+        for i, (t_in, t_out) in enumerate(times):
+            t = max(t_in, t_out - 0.3)                     # just before the scene leaves: everything is on screen
+            pg.evaluate(f"seek({t})"); pg.screenshot(path="sheet_tmp.png")
+            im = Image.open("sheet_tmp.png").convert("RGB").resize((W, H)); x, y = (i % cols) * W, (i // cols) * (H + 28)
+            sheet.paste(im, (x, y)); dr.text((x + 8, y + H + 8), f"{i + 1:02d}   {int(t_in // 60)}:{t_in % 60:04.1f}", fill="black")
+        os.remove("sheet_tmp.png"); sheet.save("contact-sheet.jpg", quality=85)
+        print("wrote", os.path.abspath("contact-sheet.jpg"), len(times), "scenes")
+    elif mode == "shots":
         os.makedirs("dbg", exist_ok=True)
         for t in map(float, sys.argv[3:]):
             pg.evaluate(f"seek({t})"); pg.screenshot(path=f"dbg/t{t:07.2f}.png")
